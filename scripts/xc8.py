@@ -7,10 +7,13 @@ from skip import apply_skip_rules
 class Xc8:
     def __init__(self, project, env, sources):
         self.command = ['xc8']
-        flag = self.command.append
+
+        def flag(*parts):
+            # Legacy xc8 rejects a separate argument for -O, -D and -I.
+            self.command.append(''.join(parts))
 
         flag(f'--CHIP={env.processor}')  # specify the processor
-        flag(f'-O{project.build_dir}/{project.name}')  # location of final results
+        flag('-O', f'{project.build_dir}/{project.name}')  # location of final results
         flag(f'--OBJDIR={project.obj_dir}')  # intermediate file directory
 
         flag('-M')  # generate map file
@@ -42,7 +45,7 @@ class Xc8:
             *env.defines,
         ]
         for symbol in defines:
-            flag(f'-D{symbol}')
+            flag('-D', symbol)
 
         # include paths
         includes = [
@@ -50,7 +53,7 @@ class Xc8:
             *[d.as_posix() for d in Path(project.src_dir).rglob('*') if d.is_dir()],
         ]
         for path in includes:
-            flag(f'-I{path}')
+            flag('-I', path)
 
         # add source files
         sources = apply_skip_rules(project, env, sources)
@@ -58,5 +61,4 @@ class Xc8:
             flag(s)
 
     def run(self):
-        cmd = ' '.join(self.command)
-        return subprocess.call(cmd, shell=True)
+        return subprocess.call(self.command)

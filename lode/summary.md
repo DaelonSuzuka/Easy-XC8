@@ -85,13 +85,13 @@ defines = [
     *env.defines,  # ← from project.yaml
 ]
 for symbol in defines:
-    flag(f'-D{symbol}')
+    flag('-D', symbol)
 ```
 
-This means `defines: [SHELL_ENABLED, LOGGING_ENABLED]` produces:
-```
--DSHELL_ENABLED -DLOGGING_ENABLED
-```
+Each `flag()` call describes one option. Legacy `xc8` needs `-DNAME` in
+one argument; `xc8-cc` accepts `-D` and `NAME` separately. Pass raw paths
+without shell quotes. Inspect `command.command` to see the exact argument
+list passed to `subprocess`.
 
 Use in C code:
 ```c
