@@ -113,17 +113,17 @@ skip_rules:
 
 ## Compiler Support
 
-Two compiler backends:
+Set `build_settings.standard` for both builds, or override `standard` in
+`development` or `release` (default `c89`). On PIC18 with XC8 2.45, both
+`xc8` and `xc8-cc` select the legacy frontend for `c89` and Clang for `c99`.
+`make release` passes `--STD` to `xc8`; `make compile` chooses `xc8` or
+`xc8-cc` via `compiler: legacy` (default) or `compiler: clang`.
 
-| Compiler | Class | YAML Flag |
-|----------|-------|-----------|
-| `xc8` | Legacy (XC8 v2.x) | `compiler: legacy` |
-| `xc8-cc` | Clang-based (XC8 v3.x) | `compiler: clang` |
-
-Default is legacy compiler. **`xc8-cc` is currently unusable** — the same
-optimization levels produce ~75% larger binaries that don't fit the 64KB code
-space. Migration to C99 (which requires xc8-cc) is blocked on this toolchain
-regression.
+Compare sizes at matching precision: the `xc8` wrapper defaults to 32-bit
+float and double, while `xc8-cc` defaults to 24 bits in C89 and 32 in C99
+on that target. Check the map for library costs before blaming codegen:
+C99 `_powf` alone occupied 8,842 bytes on the AT-200ProIIv2, even for
+`pow(x, 2)`.
 
 ### Float Size (Legacy Compiler)
 
@@ -184,7 +184,7 @@ Uses `uv` for Python dependency management. Scripts run in the toolchain's virtu
 | `program.py` | Program release hex |
 | `xc8.py` | Legacy compiler wrapper |
 | `env.py` | Generate .vscode/c_cpp_properties.json |
-| `xc8_cc.py` | Clang compiler wrapper (currently unusable, see Compiler Support) |
+| `xc8_cc.py` | `xc8-cc` driver wrapper for development builds |
 
 ## Static Analysis
 

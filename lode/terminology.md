@@ -5,8 +5,8 @@ Domain-specific terms used in the build system.
 ## Compiler Terms
 
 - **XC8** - Microchip's C compiler for PIC18 architecture
-- **Legacy compiler** - XC8 v2.x using `xc8` command
-- **Clang compiler** - XC8 v3.x using `xc8-cc` command
+- **compiler** - Development driver selection: `legacy` runs `xc8`, `clang` runs `xc8-cc`. Release runs `xc8`.
+- **standard** - Language mode (`c89` or `c99`) for either profile. On XC8 2.45 for PIC18, this selects the frontend.
 
 ## Build Terms
 

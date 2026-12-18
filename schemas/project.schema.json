@@ -50,8 +50,11 @@
                 "compiler": {
                     "type": "string",
                     "enum": ["legacy", "clang"],
-                    "description": "legacy = xc8 (XC8 v2.x), clang = xc8-cc (XC8 v3.x, currently unusable — larger binaries).",
+                    "description": "Development driver: legacy = xc8, clang = xc8-cc. Release uses xc8. Select the C language with standard.",
                     "default": "legacy"
+                },
+                "standard": {
+                    "$ref": "#/$defs/profile/properties/standard"
                 },
                 "compiler_version": {
                     "type": "string",
@@ -92,7 +95,7 @@
                 "standard": {
                     "type": "string",
                     "enum": ["c89", "c99"],
-                    "description": "C standard. c99 requires xc8-cc (currently unusable).",
+                    "description": "C standard for make compile and make release. Set under build_settings or override in a profile. XC8 2.45 supports c99 through either driver.",
                     "default": "c89"
                 },
                 "float_size": {
