@@ -11,7 +11,7 @@ upload: venv
 	$(VENV_PYTHON) $(TOOLCHAIN_DIR)/scripts/upload.py
 
 # Build the release binaries
-release: venv
+release: venv | $(OBJ_DIR) $(BUILD_DIR)
 	$(VENV_PYTHON) -m cogapp --verbosity=1 -I$(TOOLCHAIN_DIR)/cogscripts -p "import cogutils as utils" @cogfiles.txt
 	$(VENV_PYTHON) $(TOOLCHAIN_DIR)/scripts/release.py
 
