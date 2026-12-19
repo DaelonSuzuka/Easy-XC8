@@ -43,19 +43,21 @@ Add defines to `development.defines` or `release.defines` as a list.
 
 ## Skip Rules
 
-Exclude source files from compilation per-profile with glob patterns:
+Both profiles use case-sensitive globs against the entire project-relative path, with `/` on every OS. `*`, `?` and character classes match within one component; `**` as a component spans zero or more levels. Quote patterns starting with `*` in YAML. Firmware always excludes `**/*_test.c`.
 
 ```yaml
   development:
     skip_rules:
-      - src/os/json/*
-      - src/usb/*
+      - src/peripherals/src/dac.c
   release:
     skip_rules:
-      - src/os/shell/*
-      - src/os/json/*
-      - src/usb/*
+      - src/peripherals/src/uart*.c
+      - src/os/shell/**
+      - src/os/json/**
+      - src/usb/**
 ```
+
+When updating a product from the regex matcher, migrate its `project.yaml` with its toolchain pin. Replace `dac\.c$` with `dac.c` in the full path, split alternatives into separate entries, and use `/**` for entire trees. Compare `build/skipped_files.txt` before and after for each profile; the next build overwrites it.
 
 ## Programmers
 

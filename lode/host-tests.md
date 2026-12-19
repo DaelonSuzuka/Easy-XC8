@@ -151,6 +151,6 @@ In projects that already use this: look for `*_test.c` next to pure modules
 ## Related toolchain files
 
 - `scripts/host_test.py` — discovery and runner
-- `scripts/skip.py` — builtin `.*_test\.c$` for firmware
+- `scripts/skip.py` — builtin `**/*_test.c` for firmware
 - `host/check.h` — optional assert macros
 - `makefiles/targets.mk` — `test` target

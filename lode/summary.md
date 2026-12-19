@@ -100,16 +100,9 @@ Use in C code:
 #endif
 ```
 
-### Skip Rules for Release Builds
+### Skip Rules
 
-Files matching `skip_rules` patterns are excluded from release builds:
-
-```yaml
-skip_rules:
-  - src/shellcommands/*
-  - src/os/shell/*
-  - src/os/json/*
-```
+Both profiles exclude sources using [project-relative globs](configure.md#skip-rules). `src/os/shell/*` matches direct children; `src/os/shell/**` includes nested files. Migrate any regex rules when updating the toolchain pin.
 
 ## Compiler Support
 
@@ -178,7 +171,7 @@ Uses `uv` for Python dependency management. Scripts run in the toolchain's virtu
 |--------|---------|
 | `compile.py` | Orchestrates XC8 compilation |
 | `project.py` | Loads/validates project.yaml |
-| `skip.py` | Filters source files for release |
+| `skip.py` | Filters firmware sources for both profiles |
 | `release.py` | Build release, rename hex |
 | `upload.py` | Flash to device |
 | `program.py` | Program release hex |

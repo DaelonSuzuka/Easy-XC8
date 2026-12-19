@@ -12,7 +12,7 @@ Domain-specific terms used in the build system.
 
 - **Development Build** - Firmware with full debugging features (shell, logging, JUDI)
 - **Release Build** - Production firmware with minimal features
-- **Skip Rules** - Regex patterns to exclude files from release builds
+- **Skip Rules** - Project-relative path globs excluding sources from either profile. [Migrate regex rules when updating a pin](configure.md#skip-rules).
 
 ## Code Generation Terms
 
