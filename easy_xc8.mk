@@ -7,7 +7,7 @@ MAKEFLAGS += --warn-undefined-variables
 .ONESHELL:
 
 # select shell 
-OS ?=
+OS ?= $(if $(findstring mingw,$(MAKE_HOST)),Windows_NT)
 ifeq ($(OS),Windows_NT)
 SHELL = cmd
 else
