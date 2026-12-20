@@ -81,6 +81,7 @@ defines = [
     '_XC_H_',
     f'__PRODUCT_NAME__={project.name}',
     f'__PRODUCT_VERSION__={project.git_hash}',
+    f'__BUILD_HOST__={project.build_host_literal}',
     f'__PROCESSOR__={env.processor}',
     *env.defines,  # ← from project.yaml
 ]

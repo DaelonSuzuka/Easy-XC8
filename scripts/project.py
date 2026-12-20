@@ -1,5 +1,6 @@
 import yaml
 import json
+import socket
 import subprocess
 
 
@@ -77,6 +78,8 @@ def load_project():
     project = yaml.full_load(open('project.yaml').read())
     project = fix_project(project)
     project['git_hash'] = get_commit_hash()
+    # A quoted C literal keeps names like lab-02 out of macro expansion.
+    project['build_host_literal'] = json.dumps(socket.gethostname().partition('.')[0])
     project['hexname'] = f'{project["build_dir"]}/{project["name"]}.hex'
     return project
 

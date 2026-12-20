@@ -71,6 +71,7 @@ PROGRAMMER := $(shell $(VENV_PYTHON) $(TOOLCHAIN_DIR)/scripts/load_vars.py devel
 | `build_dir` | `build` |
 | `compiler_version` | `2.45` |
 | `git_hash` | `abc123` |
+| `build_host_literal` | `"lab-02"` (automatic short hostname, quoted for `__BUILD_HOST__`) |
 
 ### Profile Variables
 
